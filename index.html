@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física MRU - Simulador Interativo</title>
+    <meta name="description" content="Aprenda sobre Movimento Retilíneo Uniforme (MRU) com definições, fórmulas e um simulador prático com gráficos em tempo real.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <span class="logo-icon">
+                <i data-lucide="zap"></i>
+            </span>
+            <span class="logo-text">Sight<span>Physics</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#teoria">Teoria</a>
+            <a href="#pratica">Prática</a>
+            <a href="#desafio">Questões com IA</a>
+        </div>
+        <button id="btn-hamburger" class="btn-hamburger" aria-label="Abrir Menu">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-menu-drawer">
+        <button id="btn-close-mobile" class="btn-close-mobile" aria-label="Fechar Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="mobile-nav-links">
+            <a href="#teoria" class="mobile-link">Teoria</a>
+            <a href="#pratica" class="mobile-link">Prática</a>
+            <a href="#desafio" class="mobile-link">Questões com IA</a>
+        </div>
+    </div>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1 class="animate-text">Movimento Retilíneo <span>Uniforme</span></h1>
+                <p class="animate-text-delay">Explore a física por trás do movimento constante. Aprenda as fórmulas e veja-as em ação em nosso simulador interativo.</p>
+                <div class="hero-actions">
+                    <a href="#pratica" class="btn btn-primary">Iniciar Simulador</a>
+                    <a href="#desafio" class="btn btn-secondary">Questões com IA</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="teoria">
+            <div class="section-header">
+                <h2>Conteúdo Completo: MRU</h2>
+                <p>Tudo o que você precisa saber sobre o Movimento Retilíneo Uniforme.</p>
+            </div>
+
+            <div class="theory-container">
+                <!-- Conceitos Fundamentais -->
+                <div class="theory-category glass">
+                    <h3><i data-lucide="book-open"></i> Conceitos Fundamentais</h3>
+                    <div class="theory-grid-detailed">
+                        <div class="concept-item">
+                            <h4>Referencial, Repouso e Movimento</h4>
+                            <p>Um objeto está em <strong>movimento</strong> quando sua posição muda em relação a um <strong>referencial</strong>. Se a posição não muda, ele está em <strong>repouso</strong>.</p>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Trajetória Retilínea</h4>
+                            <p>O caminho percorrido pelo objeto é uma linha reta.</p>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Velocidade Constante e Aceleração Nula</h4>
+                            <p>No MRU, a velocidade não muda com o tempo. Como a velocidade é constante, a aceleração é sempre <strong>zero (a = 0)</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Variáveis e Fórmulas -->
+                <div class="theory-category glass">
+                    <h3><i data-lucide="function-square"></i> Variáveis e Fórmulas</h3>
+                    <div class="theory-grid-detailed">
+                        <div class="formula-card">
+                            <span class="formula-tag">Deslocamento</span>
+                            <div class="formula-box">ΔS = S - S₀</div>
+                            <p>Diferença entre a <strong>Posição Final (S)</strong> e a <strong>Posição Inicial (S₀)</strong>.</p>
+                        </div>
+                        <div class="formula-card">
+                            <span class="formula-tag">Intervalo de Tempo</span>
+                            <div class="formula-box">Δt = t - t₀</div>
+                            <p>Tempo decorrido durante o movimento.</p>
+                        </div>
+                        <div class="formula-card">
+                            <span class="formula-tag">Velocidade Escalar Média</span>
+                            <div class="formula-box">v = ΔS / Δt</div>
+                            <p>Razão entre o deslocamento e o tempo.</p>
+                        </div>
+                        <div class="formula-card highlight">
+                            <span class="formula-tag">Função Horária da Posição</span>
+                            <div class="formula-box">S = S₀ + v · t</div>
+                            <p>Permite prever a posição do objeto em qualquer instante <strong>t</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classificação do Movimento -->
+                <div class="theory-category glass">
+                    <h3><i data-lucide="arrow-right-left"></i> Classificação e Sentido</h3>
+                    <div class="theory-grid-detailed">
+                        <div class="direction-card progressive">
+                            <h4>Movimento Progressivo</h4>
+                            <p>O objeto se move no sentido positivo da trajetória.</p>
+                            <div class="status-tag">v > 0 (Velocidade Positiva)</div>
+                        </div>
+                        <div class="direction-card retrograde">
+                            <h4>Movimento Retrógrado</h4>
+                            <p>O objeto se move no sentido contrário ao da trajetória.</p>
+                            <div class="status-tag">v < 0 (Velocidade Negativa)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análise Gráfica -->
+                <div class="theory-category glass">
+                    <h3><i data-lucide="line-chart"></i> Análise Gráfica</h3>
+                    <div class="theory-grid-detailed">
+                        <div class="graph-info">
+                            <h4>Posição × Tempo (S × t)</h4>
+                            <p>Uma reta inclinada. A inclinação representa a velocidade.</p>
+                        </div>
+                        <div class="graph-info">
+                            <h4>Velocidade × Tempo (v × t)</h4>
+                            <p>Uma reta horizontal acima ou abaixo do eixo do tempo.</p>
+                        </div>
+                        <div class="graph-info">
+                            <h4>Aceleração × Tempo (a × t)</h4>
+                            <p>Uma reta sobre o eixo horizontal (sempre zero).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pratica">
+            <div class="section-header">
+                <h2>Parte Prática</h2>
+                <p>Configure trajetos complexos com múltiplos veículos e cidades.</p>
+            </div>
+
+            <div class="simulator-container">
+                <div class="controls-panel glass">
+                    <div class="panel-header">
+                        <h3>Configurações</h3>
+                        <button id="btn-add-car" class="btn-icon" title="Adicionar Carro">
+                            <i data-lucide="plus-circle"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Unidade de Medida</label>
+                        <div class="unit-toggle">
+                            <button id="unit-ms" class="active">m e m/s</button>
+                            <button id="unit-kmh">km e km/h</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Configurar Cidades</label>
+                        <div id="cities-config" class="cities-config">
+                            <!-- City name inputs will be injected here -->
+                        </div>
+                    </div>
+
+                    <div id="cars-list" class="cars-list">
+                        <!-- Car controls will be injected here -->
+                    </div>
+
+                    <div class="simulation-actions">
+                        <button id="btn-simulate" class="btn btn-simulate">
+                            <i data-lucide="play"></i> Iniciar Simulação
+                        </button>
+                        <button id="btn-reset" class="btn btn-secondary">
+                            <i data-lucide="rotate-ccw"></i> Reiniciar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="visual-panel glass">
+                    <div class="road-container">
+                        <div class="cities-layer">
+                            <div class="city" style="left: 0%"><span>A</span><small>0m</small></div>
+                            <div class="city" style="left: 33.3%"><span>B</span><small>100m</small></div>
+                            <div class="city" style="left: 66.6%"><span>C</span><small>200m</small></div>
+                            <div class="city" style="left: 100%"><span>D</span><small>300m</small></div>
+                        </div>
+                        <div class="road">
+                            <div class="road-marking"></div>
+                        </div>
+                        <div id="cars-visual-layer" class="cars-visual-layer">
+                            <!-- Cars will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="stats-display" id="multi-stats">
+                        <!-- Stats for each car will be injected here -->
+                    </div>
+
+                    <div id="meeting-results" class="meeting-panel glass" style="display: none;">
+                        <h4><i data-lucide="info"></i> Análise de Encontro</h4>
+                        <div id="meeting-info">Calculando...</div>
+                        <div id="meeting-math-solver" class="meeting-math-solver" style="margin-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem;">
+                            <!-- Dynamic Step-by-step Math calculation will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="mruChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="desafio">
+            <div class="section-header">
+                <h2>Desafio Sight<span>AI</span></h2>
+                <p>Teste seus conhecimentos com questões geradas pela nossa inteligência.</p>
+            </div>
+            
+            <div class="challenge-container glass">
+                <div class="ai-header">
+                    <div class="ai-avatar"><i data-lucide="bot"></i></div>
+                    <div class="ai-status">
+                        <h4>SightAI</h4>
+                        <span>Online e pronto para te desafiar</span>
+                    </div>
+                </div>
+                
+                <div id="quiz-content" class="quiz-content">
+                    <div class="quiz-welcome">
+                        <p>Olá! Sou a SightAI. Posso formular questões objetivas sobre MRU para você treinar. Vamos começar?</p>
+                        <button id="btn-generate-question" class="btn btn-primary">Gerar Nova Questão</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 SightPhysics - Educação em Movimento</p>
+            <p class="credits">Desenvolvido por <strong>Álvaro Samuel</strong> | Orientação: <strong>Prof. Augusto Rubim</strong></p>
+            <div class="footer-links">
+                <a href="javascript:void(0)" onclick="window.openModal('privacy')">Política de Privacidade</a>
+                <a href="javascript:void(0)" onclick="window.openModal('terms')">Termos e Condições</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay" onclick="window.closeModal()">
+        <div class="modal-content glass" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="window.closeModal()"><i data-lucide="x"></i></button>
+            <div id="modal-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
